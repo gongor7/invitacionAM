@@ -1,0 +1,11 @@
+{
+  "name": "invitacion-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"sitio estático\""
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
