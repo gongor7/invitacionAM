@@ -567,26 +567,28 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
 }
 @keyframes wtSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.7deg)}}
 .wt-leaf{
-  position:relative;background:linear-gradient(180deg,#fffdf6,#f5f1e2);
-  border:1px solid rgba(138,155,120,.55);
-  border-radius:16px 16px 16px 4px;
+  position:relative;border-radius:16px 16px 16px 4px;
   padding:24px 22px 16px;
   font-style:italic;color:var(--ink-soft);font-size:clamp(.96rem,2.8vw,1.06rem);line-height:1.55;
-  box-shadow:0 16px 36px -20px rgba(36,59,47,.3);
-  opacity:0;transform:translateY(30px) scale(.9) rotate(var(--rot,0deg));
-  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1);
 }
-.wt-leaf.in{opacity:1;transform:none}
+.wt-leaf .wt-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wt-leaf .wt-fill{fill:#fffdf6;opacity:0}
+.wt-leaf .wt-stroke{fill:none;stroke:rgba(138,155,120,.8);stroke-width:1.4;stroke-linejoin:round}
+.wt-leaf .wt-txt{position:relative;opacity:0}
+.wt-leaf.lit{box-shadow:0 16px 36px -20px rgba(36,59,47,.35)}
 .wt-leaf::before{
   content:"";position:absolute;top:-28px;left:50%;width:1.5px;height:28px;margin-left:-1px;
   background:linear-gradient(180deg,rgba(138,155,120,0),var(--sage));
+  opacity:0;transition:opacity .5s ease;
 }
 .wt-leaf .wt-orn{
   position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;
   background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));
   border-radius:0 100% 0 100%;transform:rotate(-45deg);
   box-shadow:0 2px 5px rgba(164,129,60,.4);
+  opacity:0;transition:opacity .5s ease;
 }
+.wt-leaf.lit::before,.wt-leaf.lit .wt-orn{opacity:1}
 .wt-empty{
   position:absolute;left:50%;top:74px;transform:translateX(-50%);width:min(88vw,420px);
   text-align:center;font-style:italic;color:var(--ink-soft);
@@ -1188,6 +1190,18 @@ document.querySelectorAll('[data-split]').forEach(el => {
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
 
+  /* contorno del recuadro: comienza arriba-centro (donde conecta la ramita)
+     y rodea la tarjeta en sentido horario; esquinas 16/16/4/16 como el diseño */
+  function framePath(w, h){
+    const r1 = 16, r2 = 16, r3 = 4, r4 = 16;
+    return 'M' + (w / 2) + ',0' +
+      ' L' + (w - r2) + ',0 A' + r2 + ',' + r2 + ' 0 0 1 ' + w + ',' + r2 +
+      ' L' + w + ',' + (h - r3) + ' A' + r3 + ',' + r3 + ' 0 0 1 ' + (w - r3) + ',' + h +
+      ' L' + r4 + ',' + h + ' A' + r4 + ',' + r4 + ' 0 0 1 0,' + (h - r4) +
+      ' L0,' + r1 + ' A' + r1 + ',' + r1 + ' 0 0 1 ' + r1 + ',0' +
+      ' L' + (w / 2) + ',0 Z';
+  }
+
   let items = [];
   let parts = [];
 
@@ -1262,11 +1276,27 @@ document.querySelectorAll('[data-split]').forEach(el => {
 
       const leaf = document.createElement('div');
       leaf.className = 'wt-leaf';
-      leaf.style.setProperty('--rot', (((i % 4) - 1.5) * 1.2).toFixed(1) + 'deg');
-      leaf.innerHTML = '<span class="wt-orn"></span>' + esc(m.mensaje);
+      leaf.innerHTML = '<span class="wt-orn"></span><div class="wt-txt">' + esc(m.mensaje) + '</div>';
       wrap.appendChild(leaf);
       leavesEl.appendChild(wrap);
-      parts.push({ kind: 'card', el: leaf, y: yc, span: 320 });
+
+      /* marco que se dibuja: mide la tarjeta ya montada y traza su contorno */
+      const lw = leaf.offsetWidth || cardW;
+      const lh = leaf.offsetHeight || 120;
+      const pd = framePath(lw, lh);
+      const frame = mk('svg', { class: 'wt-frame', width: lw, height: lh, viewBox: '0 0 ' + lw + ' ' + lh });
+      const fillP = mk('path', { d: pd, class: 'wt-fill' });
+      const strokeP = mk('path', { d: pd, class: 'wt-stroke' });
+      frame.appendChild(fillP);
+      frame.appendChild(strokeP);
+      leaf.insertBefore(frame, leaf.firstChild);
+      const flen = Math.ceil(strokeP.getTotalLength()) + 4;
+      strokeP.style.strokeDasharray = flen;
+      strokeP.style.strokeDashoffset = reduced ? 0 : flen;
+      fillP.style.opacity = reduced ? .97 : 0;
+      const txt = leaf.querySelector('.wt-txt');
+      if(txt && reduced) txt.style.opacity = 1;
+      parts.push({ kind: 'card', el: leaf, y: yc, span: 340, stroke: strokeP, fill: fillP, len: flen, txt });
     });
 
     /* prepara el trazado progresivo de cada ruta */
@@ -1292,7 +1322,12 @@ document.querySelectorAll('[data-split]').forEach(el => {
       } else if(p.kind === 'fade'){
         p.el.classList.toggle('on', lp > .55);
       } else {
-        p.el.classList.toggle('in', lp >= 1 || reduced);
+        /* el recuadro se traza con el scroll; luego se rellena y florece el texto */
+        const trace = reduced ? 1 : easeOut(clamp01(lp * 1.5));
+        if(!reduced) p.stroke.style.strokeDashoffset = (p.len * (1 - trace)).toFixed(1);
+        p.fill.style.opacity = (clamp01((trace - .3) / .45) * .97).toFixed(2);
+        if(p.txt) p.txt.style.opacity = clamp01((trace - .5) / .4).toFixed(2);
+        p.el.classList.toggle('lit', trace > .55);
       }
     }
   }
