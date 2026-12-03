@@ -295,6 +295,13 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
   50%{box-shadow:0 14px 38px -10px rgba(164,129,60,.85),0 0 0 16px rgba(201,164,92,0)}
 }
 .rsvp-note{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;text-indent:.34em;color:var(--gold-dk)}
+.rsvp-reset{
+  margin-top:12px;font-size:.72rem;font-style:italic;color:var(--gold-dk);
+  background:none;border:none;border-bottom:1px dotted var(--gold-dk);
+  padding-bottom:2px;cursor:pointer;transition:color .25s,border-color .25s;
+}
+.rsvp-reset:hover{color:var(--gold-dk);border-bottom-style:solid}
+.rsvp-final .rsvp-reset{color:var(--gold-lt);border-color:var(--gold-lt)}
 
 .rsvp-overlay{
   position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
@@ -924,6 +931,7 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
           <span id="rsvpOpenTxt">Confirmar asistencia</span>
         </button>
         <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
+        <button class="rsvp-reset" id="rsvpReset" type="button" hidden>&iquest;No eras t&uacute;? Toca aqu&iacute; para confirmar con otro nombre</button>
       </div>
       <div class="rf-thanks">
         <p class="rf-gracias">Gracias,</p>
@@ -1484,6 +1492,7 @@ document.querySelectorAll('[data-split]').forEach(el => {
   const success  = document.getElementById('rsvpSuccess');
   const gracias  = document.getElementById('rsvpGracias');
   const again    = document.getElementById('rsvpAgain');
+  const resetBtn = document.getElementById('rsvpReset');
   const LS = 'mya-rsvp';
   let sending = false;
 
@@ -1505,11 +1514,20 @@ document.querySelectorAll('[data-split]').forEach(el => {
     openBtn.classList.add('done');
     openTxt.textContent = '✓ ¡Asistencia confirmada!';
     note.textContent = 'Gracias, ' + name.split(' ')[0] + ' — nos vemos el 12 de diciembre';
+    if(resetBtn) resetBtn.hidden = false;
+  }
+  function forget(){
+    try{ localStorage.removeItem(LS); }catch(_){}
+    openBtn.classList.remove('done');
+    openTxt.textContent = 'Confirmar asistencia';
+    note.textContent = 'Nos encantaría saber que vendrás';
+    if(resetBtn) resetBtn.hidden = true;
   }
 
   openBtn.addEventListener('click', open);
   closeBtn.addEventListener('click', close);
   again.addEventListener('click', open);
+  if(resetBtn) resetBtn.addEventListener('click', () => { forget(); open(); });
   overlay.addEventListener('click', e => { if(e.target === overlay) close(); });
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape' && overlay.classList.contains('open')) close();
