@@ -642,17 +642,17 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
   padding:clamp(17px,4vw,21px) clamp(26px,6.5vw,44px) clamp(15px,3.6vw,19px);
   box-shadow:0 14px 40px -10px rgba(201,164,92,.55);
 }
-.rf-thanks{margin-top:clamp(24px,4.5vh,38px);text-align:center}
-.rf-thanks .rf-gracias{
-  font-style:italic;color:rgba(250,247,240,.85);
-  font-size:clamp(1rem,3vw,1.18rem);letter-spacing:.04em;
+.rsvp-final .rsvp-note{
+  font-family:var(--font-serif);font-size:clamp(1.05rem,3.4vw,1.3rem);
+  font-style:italic;letter-spacing:.03em;text-transform:none;text-indent:0;
+  color:rgba(250,247,240,.92);line-height:2;max-width:36ch;margin:12px auto 0;text-align:center;
 }
-.rf-thanks .rf-nombres{
-  font-family:var(--font-script);color:var(--gold-lt);
-  font-size:clamp(1.8rem,6vw,2.4rem);line-height:1.25;margin:clamp(4px,1vh,8px) 0;
+.rsvp-final .rsvp-note .rn-nombres{
+  font-family:var(--font-script);font-style:normal;
+  font-size:1.55em;color:var(--gold-lt);white-space:nowrap;
 }
-.rf-thanks .rf-nombres b{
-  font-weight:400;font-size:1.3em;color:var(--ivory);
+.rsvp-final .rsvp-note .rn-nombres b{
+  font-weight:400;font-size:1.28em;color:var(--ivory);
 }
 
 /* ---------- FOOTER ---------- */
@@ -930,13 +930,8 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8.4 12 16l-2-2-4-4"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 1.9-.8 3.9-2 5.6"/></svg>
           <span id="rsvpOpenTxt">Confirmar asistencia</span>
         </button>
-        <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
+        <div class="rsvp-note" id="rsvpNote">Gracias, <span class="rn-nombres">Amilcar y <b>Mariela</b></span>, nos vemos el 12 de diciembre</div>
         <button class="rsvp-reset" id="rsvpReset" type="button" hidden>&iquest;No eras t&uacute;? Toca aqu&iacute; para confirmar con otro nombre</button>
-      </div>
-      <div class="rf-thanks">
-        <p class="rf-gracias">Gracias,</p>
-        <p class="rf-nombres">Amilcar y <b>Mariela</b></p>
-        <p class="rf-gracias">nos vemos el 12 de diciembre</p>
       </div>
     </div>
   </section>
@@ -1479,7 +1474,6 @@ document.querySelectorAll('[data-split]').forEach(el => {
 (function(){
   const openBtn  = document.getElementById('rsvpOpen');
   const openTxt  = document.getElementById('rsvpOpenTxt');
-  const note     = document.getElementById('rsvpNote');
   const overlay  = document.getElementById('rsvpOverlay');
   const closeBtn = document.getElementById('rsvpClose');
   const head     = document.getElementById('rsvpHead');
@@ -1513,14 +1507,12 @@ document.querySelectorAll('[data-split]').forEach(el => {
   function markDone(name){
     openBtn.classList.add('done');
     openTxt.textContent = '✓ ¡Asistencia confirmada!';
-    note.textContent = 'Gracias por confirmar — nos vemos el 12 de diciembre';
     if(resetBtn) resetBtn.hidden = false;
   }
   function forget(){
     try{ localStorage.removeItem(LS); }catch(_){}
     openBtn.classList.remove('done');
     openTxt.textContent = 'Confirmar asistencia';
-    note.textContent = 'Nos encantaría saber que vendrás';
     if(resetBtn) resetBtn.hidden = true;
   }
 
