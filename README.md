@@ -12,7 +12,7 @@ Invitación web para la boda de **Amilcar y Mariela** — sábado 12 de diciembr
   - Fecha protagónica: el día en numerales doradas grandes, como en la tarjeta física
   - Cuenta regresiva en vivo
   - Ceremonia y recepción con enlaces a Google Maps
-  - **Confirmación de asistencia (RSVP)** con modal y formulario, al final de la invitación
+  - **Confirmación de asistencia (RSVP)** con modal y formulario, en banda esmeralda tras el itinerario
   - **El Árbol de los Deseos**: muro público y anónimo de mensajes de los invitados; ramas y recuadros se dibujan con el scroll y cada mensaje se escribe al final
 - **`admin.html`** — Panel privado de los novios (`/admin`, protegido con clave):
   - Lista de confirmaciones con búsqueda, estadísticas y mensajes

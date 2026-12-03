@@ -611,12 +611,30 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
   display:block;margin-bottom:8px;
 }
 
-/* ---------- RSVP final ---------- */
-.rsvp-final .rf-text{
-  text-align:center;font-style:italic;color:var(--ink-soft);
-  font-size:clamp(1.05rem,3vw,1.25rem);max-width:480px;margin:18px auto 0;line-height:1.7;
+/* ---------- RSVP final — banda esmeralda, bien notoria ---------- */
+.rsvp-final{
+  background:
+    radial-gradient(620px 400px at 50% -10%, rgba(201,164,92,.22), transparent 65%),
+    radial-gradient(520px 420px at 8% 110%, rgba(185,197,168,.10), transparent 60%),
+    var(--emerald-dk);
 }
-.rsvp-final .rf-text em{color:var(--emerald-dk);font-weight:600}
+.rsvp-final .sec-kicker{color:var(--gold-lt)}
+.rsvp-final .sec-title{color:var(--ivory);font-size:clamp(2.7rem,8.5vw,4.4rem)}
+.rsvp-final .divider .line{background:linear-gradient(90deg,transparent,var(--gold))}
+.rsvp-final .divider .line:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.rsvp-final .divider svg{color:var(--gold-lt)}
+.rsvp-final .rf-text{
+  text-align:center;font-style:italic;color:rgba(250,247,240,.88);
+  font-size:clamp(1.08rem,3.2vw,1.3rem);max-width:480px;margin:18px auto 0;line-height:1.7;
+}
+.rsvp-final .rf-text em{color:var(--gold-lt);font-weight:600}
+.rsvp-final .rsvp-note{color:rgba(227,201,138,.95)}
+.rsvp-final .rsvp-zone{margin-top:clamp(16px,3vh,28px)}
+.rsvp-final .rsvp-cta{
+  font-size:clamp(.85rem,3vw,1.05rem);letter-spacing:.22em;text-indent:.08em;white-space:nowrap;
+  padding:clamp(17px,4vw,21px) clamp(26px,6.5vw,44px) clamp(15px,3.6vw,19px);
+  box-shadow:0 14px 40px -10px rgba(201,164,92,.55);
+}
 
 /* ---------- FOOTER ---------- */
 footer{
@@ -877,6 +895,27 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
     </div>
   </section>
 
+  <!-- RSVP — confirmación, tras la nota de solo adultos -->
+  <section class="rsvp-final" id="confirmar">
+    <div class="wrap reveal">
+      <div class="sec-kicker">Ya conoces cada detalle de nuestro d&iacute;a</div>
+      <h2 class="sec-title">&iquest;Nos acompa&ntilde;ar&aacute;s?</h2>
+      <div class="divider">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21c-.6-1.8-1.4-3.2-2.4-4.4C8.2 15 6.4 13.7 5 12 3.6 10.3 3 8.5 3.6 6.6 4.3 4.4 6.6 3 8.8 3.6c1.4.4 2.4 1.3 3.2 2.6C12.8 4.9 13.8 4 15.2 3.6c2.2-.6 4.5.8 5.2 3 .6 1.9 0 3.7-1.4 5.4-1.4 1.7-3.2 3-4.6 4.6-1 1.2-1.8 2.6-2.4 4.4z" opacity=".9"/></svg>
+        <span class="line"></span>
+      </div>
+      <p class="rf-text">Solo nos falta lo m&aacute;s importante: <em>t&uacute;</em>. Confirma tu asistencia y deja tu mensaje para que florezca en nuestro &aacute;rbol.</p>
+      <div class="rsvp-zone">
+        <button class="rsvp-cta" id="rsvpOpen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8.4 12 16l-2-2-4-4"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 1.9-.8 3.9-2 5.6"/></svg>
+          <span id="rsvpOpenTxt">Confirmar asistencia</span>
+        </button>
+        <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
+      </div>
+    </div>
+  </section>
+
   <!-- GIFTS -->
   <section class="gifts" id="regalo">
     <div class="wrap">
@@ -923,27 +962,6 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
           <span class="big">Los deseos florecer&aacute;n aqu&iacute;</span>
           Confirma tu asistencia y deja tu mensaje para los novios &#10022;
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RSVP — cierre de la invitación -->
-  <section class="rsvp-final" id="confirmar">
-    <div class="wrap reveal">
-      <div class="sec-kicker">Ya conoces cada detalle de nuestro d&iacute;a</div>
-      <h2 class="sec-title">&iquest;Nos acompa&ntilde;ar&aacute;s?</h2>
-      <div class="divider">
-        <span class="line"></span>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21c-.6-1.8-1.4-3.2-2.4-4.4C8.2 15 6.4 13.7 5 12 3.6 10.3 3 8.5 3.6 6.6 4.3 4.4 6.6 3 8.8 3.6c1.4.4 2.4 1.3 3.2 2.6C12.8 4.9 13.8 4 15.2 3.6c2.2-.6 4.5.8 5.2 3 .6 1.9 0 3.7-1.4 5.4-1.4 1.7-3.2 3-4.6 4.6-1 1.2-1.8 2.6-2.4 4.4z" opacity=".9"/></svg>
-        <span class="line"></span>
-      </div>
-      <p class="rf-text">Solo nos falta lo m&aacute;s importante: <em>t&uacute;</em>. Confirma tu asistencia y deja tu mensaje para que florezca en nuestro &aacute;rbol.</p>
-      <div class="rsvp-zone">
-        <button class="rsvp-cta" id="rsvpOpen" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8.4 12 16l-2-2-4-4"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 1.9-.8 3.9-2 5.6"/></svg>
-          <span id="rsvpOpenTxt">Confirmar asistencia</span>
-        </button>
-        <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
       </div>
     </div>
   </section>
