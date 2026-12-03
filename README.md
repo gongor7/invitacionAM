@@ -1,6 +1,6 @@
-# Invitación Virtual — Mariela & Amilcar 💍
+# Invitación Virtual — Amilcar & Mariela 💍
 
-Invitación web para la boda de **Mariela y Amilcar** — sábado 12 de diciembre de 2026, La Paz, Bolivia.
+Invitación web para la boda de **Amilcar y Mariela** — sábado 12 de diciembre de 2026, La Paz, Bolivia.
 
 **En vivo:** https://invitacion-web-nu.vercel.app
 
@@ -9,10 +9,11 @@ Invitación web para la boda de **Mariela y Amilcar** — sábado 12 de diciembr
 - **`index.html`** — La invitación completa en un solo archivo:
   - Sobre cerrado con cinta esmeralda y sello de lacre dorado (Árbol de la Vida) que se abre al tocarlo
   - Nombres en caligrafía con animación letra por letra, polvo dorado y hojas de eucalipto cayendo
-  - Cuenta regresiva en vivo + botón "Guardar fecha" (archivo .ics)
+  - Fecha protagónica: el día en numerales doradas grandes, como en la tarjeta física
+  - Cuenta regresiva en vivo
   - Ceremonia y recepción con enlaces a Google Maps
-  - **Confirmación de asistencia (RSVP)** con modal y formulario
-  - **El Árbol de los Deseos**: muro público y anónimo de mensajes de los invitados, cada mensaje florece como una hoja
+  - **Confirmación de asistencia (RSVP)** con modal y formulario, al final de la invitación
+  - **El Árbol de los Deseos**: muro público y anónimo de mensajes de los invitados; ramas y recuadros se dibujan con el scroll y cada mensaje se escribe al final
 - **`admin.html`** — Panel privado de los novios (`/admin`, protegido con clave):
   - Lista de confirmaciones con búsqueda, estadísticas y mensajes
   - Botón "Ocultar del árbol" para moderar mensajes públicos
@@ -50,4 +51,4 @@ La API requiere desplegar en Vercel (usa Vercel Blob y Variables de Entorno).
 
 ---
 
-Hecho con cariño para Mariela & Amilcar 🥂
+Hecho con cariño para Amilcar & Mariela 🥂

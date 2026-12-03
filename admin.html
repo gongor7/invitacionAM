@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Panel de confirmaciones · Mariela &amp; Amilcar</title>
+<title>Panel de confirmaciones · Amilcar &amp; Mariela</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c9a45c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23fffaf0' text-anchor='middle'%3EM%26A%3C/text%3E%3C/svg%3E">
@@ -186,7 +186,7 @@ h1{
   <section id="panel" hidden>
     <div class="mono">M &amp; A</div>
     <h1>Panel de confirmaciones</h1>
-    <div class="sub">Mariela &amp; Amilcar &middot; 12 &middot; 12 &middot; 2026</div>
+    <div class="sub">Amilcar &amp; Mariela &middot; 12 &middot; 12 &middot; 2026</div>
 
     <div class="p-actions">
       <button class="chip" id="btnRefresh" title="Volver a cargar la lista">
@@ -418,7 +418,7 @@ h1{
     try{
       await loadExcelJS();
       const wb = new window.ExcelJS.Workbook();
-      wb.creator = 'Invitación · Mariela & Amilcar';
+      wb.creator = 'Invitación · Amilcar & Mariela';
       const ws = wb.addWorksheet('Confirmaciones', {
         views: [{ state: 'frozen', ySplit: 4 }]
       });
@@ -427,7 +427,7 @@ h1{
       // título
       ws.mergeCells('A1:D1');
       const t = ws.getCell('A1');
-      t.value = 'Boda de Mariela & Amilcar';
+      t.value = 'Boda de Amilcar & Mariela';
       t.font = { name: 'Georgia', size: 16, bold: true, color: { argb: 'FF243B2F' } };
       t.alignment = { horizontal: 'center', vertical: 'middle' };
       ws.getRow(1).height = 30;
@@ -489,7 +489,7 @@ h1{
       }
 
       const buf = await wb.xlsx.writeBuffer();
-      download('confirmaciones-mariela-amilcar.xlsx', buf,
+      download('confirmaciones-amilcar-mariela.xlsx', buf,
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       return 'xlsx';
     }catch(_){
@@ -507,14 +507,14 @@ h1{
         cell(r.mensaje || ''), cell(r.fecha ? fmtDate.format(new Date(r.fecha)) : '')
       ].join(';'));
     });
-    download('confirmaciones-mariela-amilcar.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
+    download('confirmaciones-amilcar-mariela.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
   }
 
   document.getElementById('btnExcel').addEventListener('click', downloadExcel);
   window.__dlExcel = downloadExcel;
 
   document.getElementById('btnJson').addEventListener('click', () => {
-    download('confirmaciones-mariela-amilcar.json',
+    download('confirmaciones-amilcar-mariela.json',
       JSON.stringify(LIST, null, 2), 'application/json;charset=utf-8');
   });
 

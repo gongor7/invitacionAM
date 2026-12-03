@@ -1,6 +1,6 @@
 import { put, get } from '@vercel/blob';
 
-/* Backend de confirmaciones — Mariela & Amilcar
+/* Backend de confirmaciones — Amilcar & Mariela
    POST   /api/rsvp                  → los invitados confirman (nombre, mensaje)
    GET    /api/rsvp?wall=1           → muro público: mensajes visibles, SIN nombres
    GET    /api/rsvp?key=CLAVE        → los novios ven la lista (protegido)

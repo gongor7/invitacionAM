@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Mariela &amp; Amilcar — 12 . 12 . 2026</title>
-<meta name="description" content="Invitación a la boda de Mariela y Amilcar — Sábado 12 de diciembre de 2026, La Paz, Bolivia.">
+<title>Amilcar &amp; Mariela — 12 . 12 . 2026</title>
+<meta name="description" content="Invitación a la boda de Amilcar y Mariela — Sábado 12 de diciembre de 2026, La Paz, Bolivia.">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c9a45c'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23fffaf0' text-anchor='middle'%3EM%26A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   Mariela & Amilcar — Virtual wedding invitation
+   Amilcar & Mariela — Virtual wedding invitation
    Palette: ivory / sage / emerald / gold  ·  Botanical eucalyptus
    ============================================================ */
 :root{
@@ -261,10 +261,21 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
 .amp::before{right:calc(100% + 14px)}
 .amp::after{left:calc(100% + 14px);transform:scaleX(-1)}
 .hero .date-line{
-  font-size:clamp(.88rem,3vw,1.2rem);
-  letter-spacing:.3em;text-transform:uppercase;color:var(--ink);
-  max-width:88vw;line-height:2.1;text-align:center;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:clamp(10px,2.8vw,20px);max-width:92vw;margin:0 auto;
 }
+.date-line .dl-txt{
+  font-size:clamp(.95rem,3.4vw,1.28rem);font-weight:600;
+  letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--ink);
+}
+.date-line .dl-rule{width:clamp(24px,6vw,52px);height:1px;background:var(--gold);opacity:.85}
+.date-line .dl-day{
+  font-family:var(--font-serif);font-weight:500;
+  font-size:clamp(2.8rem,10vw,4.2rem);line-height:1;color:var(--gold-dk);
+  text-shadow:0 1px 0 rgba(255,250,230,.55);
+}
+.date-line.date-sub{margin-top:clamp(4px,1vh,10px)}
+.date-line .dl-year{color:var(--gold-dk);letter-spacing:.5em;text-indent:.5em;font-size:clamp(1rem,3.6vw,1.35rem)}
 /* ---------- RSVP: botón y modal ---------- */
 .rsvp-zone{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(10px,2.2vh,20px)}
 .rsvp-cta{
@@ -573,8 +584,8 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
 }
 .wt-leaf .wt-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wt-leaf .wt-fill{fill:#fffdf6;opacity:0}
-.wt-leaf .wt-stroke{fill:none;stroke:rgba(138,155,120,.8);stroke-width:1.4;stroke-linejoin:round}
-.wt-leaf .wt-txt{position:relative;opacity:0}
+.wt-leaf .wt-stroke{fill:none;stroke:#7c8f6c;stroke-width:1.5;stroke-linejoin:round;opacity:.85}
+.wt-leaf .wt-txt{position:relative}
 .wt-leaf.lit{box-shadow:0 16px 36px -20px rgba(36,59,47,.35)}
 .wt-leaf::before{
   content:"";position:absolute;top:-28px;left:50%;width:1.5px;height:28px;margin-left:-1px;
@@ -599,6 +610,13 @@ section{position:relative;padding:clamp(70px,12vh,130px) 6vw}
   font-size:clamp(1.9rem,5vw,2.4rem);color:var(--emerald);
   display:block;margin-bottom:8px;
 }
+
+/* ---------- RSVP final ---------- */
+.rsvp-final .rf-text{
+  text-align:center;font-style:italic;color:var(--ink-soft);
+  font-size:clamp(1.05rem,3vw,1.25rem);max-width:480px;margin:18px auto 0;line-height:1.7;
+}
+.rsvp-final .rf-text em{color:var(--emerald-dk);font-weight:600}
 
 /* ---------- FOOTER ---------- */
 footer{
@@ -643,7 +661,7 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
       <div class="env-ribbon l1" aria-hidden="true"></div>
       <div class="env-letter">
         <div class="mono">M &amp; A</div>
-        <div class="names">Mariela y Amilcar</div>
+        <div class="names">Amilcar y Mariela</div>
         <div class="date">12 · 12 · 2026</div>
       </div>
       <div class="env-front"></div>
@@ -683,19 +701,19 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
     <div class="kicker">La boda de</div>
     <div class="names-wrap">
       <div class="names">
-        <div class="name" data-split>Mariela</div>
-        <div class="amp">&amp;</div>
         <div class="name" data-split>Amilcar</div>
+        <div class="amp">&amp;</div>
+        <div class="name" data-split>Mariela</div>
       </div>
     </div>
-    <div class="date-line">S&aacute;bado &middot; 12 de Diciembre &middot; 2026</div>
-    <div class="rsvp-zone">
-      <button class="rsvp-cta" id="rsvpOpen" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8.4 12 16l-2-2-4-4"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 1.9-.8 3.9-2 5.6"/></svg>
-        <span id="rsvpOpenTxt">Confirmar asistencia</span>
-      </button>
-      <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
+    <div class="date-line">
+      <span class="dl-txt">S&aacute;bado</span>
+      <span class="dl-rule"></span>
+      <span class="dl-day">12</span>
+      <span class="dl-rule"></span>
+      <span class="dl-txt">de Diciembre</span>
     </div>
+    <div class="date-line date-sub"><span class="dl-txt dl-year">2026</span></div>
     <div class="place">La Paz — Bolivia</div>
 
     <div class="scroll-cue"><span>Desliza</span><span class="chev"></span></div>
@@ -710,7 +728,7 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
         que las pruebas que lleguemos a superar nos unan cada vez más,
         y que el amor que ahora sentimos solo cambie para aumentar.
       </blockquote>
-      <div class="q-author">Mariela &amp; Amilcar</div>
+      <div class="q-author">Amilcar &amp; Mariela</div>
     </div>
   </section>
 
@@ -777,12 +795,6 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
         <div class="cd-cell"><span class="cd-num" id="cdS">00</span><div class="cd-label">Segundos</div></div>
       </div>
       <div class="cd-done" id="cdDone">&iexcl;Hoy es el gran día! &iquest;Nos vemos en la iglesia?</div>
-      <div class="cd-actions reveal" style="--rd:.3s">
-        <button class="btn" id="icsBtn" title="Descargar recordatorio de calendario">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg>
-          Guardar fecha
-        </button>
-      </div>
     </div>
   </section>
 
@@ -915,6 +927,27 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
     </div>
   </section>
 
+  <!-- RSVP — cierre de la invitación -->
+  <section class="rsvp-final" id="confirmar">
+    <div class="wrap reveal">
+      <div class="sec-kicker">Ya conoces cada detalle de nuestro d&iacute;a</div>
+      <h2 class="sec-title">&iquest;Nos acompa&ntilde;ar&aacute;s?</h2>
+      <div class="divider">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21c-.6-1.8-1.4-3.2-2.4-4.4C8.2 15 6.4 13.7 5 12 3.6 10.3 3 8.5 3.6 6.6 4.3 4.4 6.6 3 8.8 3.6c1.4.4 2.4 1.3 3.2 2.6C12.8 4.9 13.8 4 15.2 3.6c2.2-.6 4.5.8 5.2 3 .6 1.9 0 3.7-1.4 5.4-1.4 1.7-3.2 3-4.6 4.6-1 1.2-1.8 2.6-2.4 4.4z" opacity=".9"/></svg>
+        <span class="line"></span>
+      </div>
+      <p class="rf-text">Solo nos falta lo m&aacute;s importante: <em>t&uacute;</em>. Confirma tu asistencia y deja tu mensaje para que florezca en nuestro &aacute;rbol.</p>
+      <div class="rsvp-zone">
+        <button class="rsvp-cta" id="rsvpOpen" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8.4 12 16l-2-2-4-4"/><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 1.9-.8 3.9-2 5.6"/></svg>
+          <span id="rsvpOpenTxt">Confirmar asistencia</span>
+        </button>
+        <div class="rsvp-note" id="rsvpNote">Nos encantar&iacute;a saber que vendr&aacute;s</div>
+      </div>
+    </div>
+  </section>
+
   <!-- RSVP MODAL -->
   <div class="rsvp-overlay" id="rsvpOverlay" role="dialog" aria-modal="true" aria-label="Confirmar asistencia">
     <div class="rsvp-card">
@@ -939,7 +972,7 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
       <div class="rsvp-success" id="rsvpSuccess" hidden>
         <svg class="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M30 52 l13 13 27-27"/></svg>
         <h4 id="rsvpGracias">&iexcl;Gracias!</h4>
-        <p>Te esperamos el <b>s&aacute;bado 12 de diciembre</b> a las 14:45 en la Bas&iacute;lica.<br>Con cari&ntilde;o, Mariela &amp; Amilcar.</p>
+        <p>Te esperamos el <b>s&aacute;bado 12 de diciembre</b> a las 14:45 en la Bas&iacute;lica.<br>Con cari&ntilde;o, Amilcar &amp; Mariela.</p>
         <p class="tree-note" id="rsvpTreeNote" hidden>&#10022; Tu mensaje ya florece en el &Aacute;rbol de los Deseos</p>
         <button class="again" id="rsvpAgain" type="button">Confirmar a otra persona</button>
       </div>
@@ -952,7 +985,7 @@ footer .f-love{margin-top:30px;font-size:.85rem;font-style:italic;color:rgba(250
       <div class="f-script">&iexcl;Los esperamos!</div>
       <div class="f-mono">M &amp; A</div>
       <div class="f-date">Sábado · 12 · Diciembre · 2026</div>
-      <div class="f-love">Mariela &amp; Amilcar — con amor, La Paz 2026</div>
+      <div class="f-love">Amilcar &amp; Mariela — con amor, La Paz 2026</div>
     </div>
   </footer>
 </main>
@@ -1295,8 +1328,10 @@ document.querySelectorAll('[data-split]').forEach(el => {
       strokeP.style.strokeDashoffset = reduced ? 0 : flen;
       fillP.style.opacity = reduced ? .97 : 0;
       const txt = leaf.querySelector('.wt-txt');
-      if(txt && reduced) txt.style.opacity = 1;
-      parts.push({ kind: 'card', el: leaf, y: yc, span: 340, stroke: strokeP, fill: fillP, len: flen, txt });
+      const HIDE = 'inset(-10% 100% -10% -2%)';
+      const SHOW = 'inset(-10% 0% -10% -2%)';
+      txt.style.clipPath = reduced ? SHOW : HIDE;
+      parts.push({ kind: 'card', el: leaf, y: yc, span: 460, stroke: strokeP, fill: fillP, len: flen, txt, HIDE, SHOW });
     });
 
     /* prepara el trazado progresivo de cada ruta */
@@ -1322,12 +1357,14 @@ document.querySelectorAll('[data-split]').forEach(el => {
       } else if(p.kind === 'fade'){
         p.el.classList.toggle('on', lp > .55);
       } else {
-        /* el recuadro se traza con el scroll; luego se rellena y florece el texto */
-        const trace = reduced ? 1 : easeOut(clamp01(lp * 1.5));
-        if(!reduced) p.stroke.style.strokeDashoffset = (p.len * (1 - trace)).toFixed(1);
-        p.fill.style.opacity = (clamp01((trace - .3) / .45) * .97).toFixed(2);
-        if(p.txt) p.txt.style.opacity = clamp01((trace - .5) / .4).toFixed(2);
-        p.el.classList.toggle('lit', trace > .55);
+        /* la caja se traza primero, se lava el relleno y el mensaje se escribe al final */
+        const frameT = reduced ? 1 : easeOut(clamp01(lp / .62));           // marco: 0 → 62%
+        const fillT  = clamp01((lp - .3) / .4);                             // relleno marfil
+        const txtT  = reduced ? 1 : clamp01((lp - .55) / .45);              // texto escrito: 55% → 100%
+        if(!reduced) p.stroke.style.strokeDashoffset = (p.len * (1 - frameT)).toFixed(1);
+        p.fill.style.opacity = (fillT * .97).toFixed(2);
+        p.txt.style.clipPath = 'inset(-10% ' + ((1 - txtT) * 100).toFixed(1) + '% -10% -2%)';
+        p.el.classList.toggle('lit', frameT > .55);
       }
     }
   }
@@ -1392,37 +1429,6 @@ document.querySelectorAll('[data-split]').forEach(el => {
   }
   const iv = setInterval(tick, 1000); tick();
 })();
-
-/* ============================================================
-   "Save the date" — .ics download + Google Calendar + popover
-   ============================================================ */
-const EVENT = {
-  title:  'Boda de Mariela y Amilcar',
-  start:  '20261212T184500Z',                          // 14:45 in La Paz (UTC-4)
-  end:    '20261212T230000Z',
-  desc:   'Ceremonia Religiosa 14:45 — Basílica Menor de María Auxiliadora (Av. 16 de Julio / Paseo del Prado). Recepción 16:45 — Centro de Eventos Colegio Médico, Salón "Gold" (Av. Costanera #1360, Obrajes). Evento solo para adultos.',
-  loc:    'Basílica Menor de María Auxiliadora, Av. 16 de Julio (Paseo del Prado), La Paz, Bolivia'
-};
-
-function downloadICS(){
-  const ics = [
-    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mariela y Amilcar//Boda//ES','BEGIN:VEVENT',
-    'UID:boda-mariela-amilcar-20261212@invitacion',
-    'DTSTAMP:20261121T000000Z',
-    'DTSTART:' + EVENT.start,
-    'DTEND:' + EVENT.end,
-    'SUMMARY:' + EVENT.title,
-    'DESCRIPTION:' + EVENT.desc,
-    'LOCATION:' + EVENT.loc,
-    'END:VEVENT','END:VCALENDAR'
-  ].join('\r\n');
-  const url = URL.createObjectURL(new Blob([ics], { type:'text/calendar' }));
-  const a = Object.assign(document.createElement('a'), { href:url, download:'boda-mariela-y-amilcar.ics' });
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
-document.getElementById('icsBtn').addEventListener('click', downloadICS);
 
 /* ============================================================
    RSVP — confirmación de asistencia (POST /api/rsvp)
